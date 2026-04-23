@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copy Piece - Plagiarism Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Copy Piece</h1>
+        <p>Plagiarism Detection System using Rabin-Karp & LCS</p>
+    </header>
+
+    <main>
+        <section class="input-section">
+            <div class="document-input">
+                <h2>Document 1 (Source)</h2>
+                <textarea id="doc1" placeholder="Paste source document text here..."></textarea>
+            </div>
+            <div class="document-input">
+                <h2>Document 2 (Target)</h2>
+                <textarea id="doc2" placeholder="Paste target document text here..."></textarea>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button id="analyze-btn">Analyze Documents</button>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Analyzing documents...</p>
+        </div>
+
+        <section id="results-section" class="hidden">
+            <h2>Analysis Results</h2>
+            
+            <div class="score-card">
+                <h3>Similarity Score</h3>
+                <div class="score-value" id="similarity-score">0%</div>
+            </div>
+
+            <div class="performance-stats">
+                <h3>Execution Times</h3>
+                <p>Rabin-Karp (Exact Matches): <span id="rk-time">0</span> ms</p>
+                <p>LCS (Paraphrased Detection): <span id="lcs-time">0</span> ms</p>
+            </div>
+
+            <div class="document-comparison">
+                <div class="document-view">
+                    <h3>Document 1 Highlights</h3>
+                    <div id="doc1-highlighted" class="text-display"></div>
+                </div>
+                <div class="document-view">
+                    <h3>Document 2 Highlights</h3>
+                    <div id="doc2-highlighted" class="text-display"></div>
+                </div>
+            </div>
+
+            <div class="lcs-details">
+                <h3>Longest Common Subsequence</h3>
+                <p>Length: <span id="lcs-length">0</span> characters</p>
+                <div class="text-display small" id="lcs-text"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
